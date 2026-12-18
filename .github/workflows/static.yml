@@ -42,18 +42,62 @@ jobs:
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>WSO Seasonal Reports</title>
+            <style>
+              :root { --slate:#3e4e58; --blue:#5d7483; --tan:#9c5708; --brown:#693a05;
+                      --cream:#fbf7f2; --line:#d5dadd; --fg:#2f3b43; --muted:#5b6770; }
+              * { box-sizing: border-box; }
+              body { margin: 0; background: #eceeef; color: var(--fg); line-height: 1.5;
+                     font-family: "Open Sans", "Segoe UI", Roboto, Arial, sans-serif; }
+              .inner { max-width: 880px; margin: 0 auto; }
+              h1, h2, .season { font-family: "Bookman Old Style", "URW Bookman", Georgia, serif; font-weight: 400; }
+              header { background: var(--blue); color: #fff; padding: 28px 24px 24px; }
+              header h1 { margin: 0; font-size: 30px; }
+              header p { margin: 4px 0 0; font-size: 17px; opacity: .9; }
+              main { padding: 28px 24px 40px; }
+              main h2 { margin: 0 0 16px; color: var(--slate); font-size: 22px; }
+              .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+                      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+              .card { display: block; height: 100%; padding: 16px 18px; background: #fff; color: var(--fg);
+                      text-decoration: none; border: 1px solid var(--line); border-top: 4px solid var(--tan);
+                      transition: box-shadow .15s, transform .15s; }
+              .card:hover, .card:focus { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
+              .season { display: block; font-size: 23px; color: var(--slate); }
+              .months { display: block; font-size: 14px; color: var(--muted); }
+              .tag { display: inline-block; margin-top: 8px; padding: 1px 8px; font-size: 12px;
+                     background: var(--cream); border: 1px solid #e6d6c2; color: var(--brown); }
+              .go { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--tan); }
+              footer { background: var(--blue); color: #fff; padding: 16px 24px; font-size: 13.5px; }
+              footer a { color: #fff; }
+            </style>
           </head>
           <body>
-            <h1>Wisconsin Society for Ornithology</h1>
-            <h2>Seasonal Reports</h2>
-
-            <ul>
-              <li><a href="./2025_01_Spring/">Spring 2025</a></li>
-              <li><a href="./2025_01_Spring_ver2/">Spring 2025 v2</a></li>
-              <li><a href="./2025_02_Summer/">Summer 2025</a></li>
-              <li><a href="./2025_03_Fall/">Fall 2025</a></li>
-              <li><a href="./2025_04_Winter/">Winter 2025</a></li>
-            </ul>
+            <header><div class="inner">
+              <h1>Wisconsin Society for Ornithology</h1>
+              <p>Seasonal Reports</p>
+            </div></header>
+            <main><div class="inner">
+              <h2>2025</h2>
+              <ul class="grid">
+                <li><a class="card" href="./2025_01_Spring/">
+                  <span class="season">Spring 2025</span><span class="months">March – May</span>
+                  <span class="go">Open report ›</span></a></li>
+                <li><a class="card" href="./2025_01_Spring_ver2/">
+                  <span class="season">Spring 2025</span><span class="months">March – May</span>
+                  <span class="tag">Version 2</span><span class="go">Open report ›</span></a></li>
+                <li><a class="card" href="./2025_02_Summer/">
+                  <span class="season">Summer 2025</span><span class="months">June – July</span>
+                  <span class="go">Open report ›</span></a></li>
+                <li><a class="card" href="./2025_03_Fall/">
+                  <span class="season">Fall 2025</span><span class="months">August – November</span>
+                  <span class="go">Open report ›</span></a></li>
+                <li><a class="card" href="./2025_04_Winter/">
+                  <span class="season">Winter 2025</span><span class="months">December 2025 – February 2026</span>
+                  <span class="go">Open report ›</span></a></li>
+              </ul>
+            </div></main>
+            <footer><div class="inner">
+              Made from eBird data with the WSO Seasonal Report tool · <a href="https://wsobirds.org">wsobirds.org</a>
+            </div></footer>
           </body>
           </html>
           EOF

@@ -43,60 +43,77 @@ jobs:
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>WSO Seasonal Reports</title>
             <style>
-              :root { --slate:#3e4e58; --blue:#5d7483; --tan:#9c5708; --brown:#693a05;
-                      --cream:#fbf7f2; --line:#d5dadd; --fg:#2f3b43; --muted:#5b6770; }
+              :root { --slate:#3e4e58; --blue:#5d7483; --tan:#9c5708; --cream:#fbf7f2; --fg:#2f3b43; --muted:#5b6770;
+                      --spring:#4c7a34; --summer:#b7791f; --fall:#a4471c; --winter:#3c6a92; }
               * { box-sizing: border-box; }
-              body { margin: 0; background: #eceeef; color: var(--fg); line-height: 1.5;
+              body { margin: 0; background: #e9ecee; color: var(--fg); line-height: 1.5;
                      font-family: "Open Sans", "Segoe UI", Roboto, Arial, sans-serif; }
-              .inner { max-width: 880px; margin: 0 auto; }
+              .inner { max-width: 960px; margin: 0 auto; }
               h1, h2, .season { font-family: "Bookman Old Style", "URW Bookman", Georgia, serif; font-weight: 400; }
-              header { background: var(--blue); color: #fff; padding: 28px 24px 24px; }
-              header h1 { margin: 0; font-size: 30px; }
-              header p { margin: 4px 0 0; font-size: 17px; opacity: .9; }
-              main { padding: 28px 24px 40px; }
-              main h2 { margin: 0 0 16px; color: var(--slate); font-size: 22px; }
-              .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
-                      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-              .card { display: block; height: 100%; padding: 16px 18px; background: #fff; color: var(--fg);
-                      text-decoration: none; border: 1px solid var(--line); border-top: 4px solid var(--tan);
+              header { background: linear-gradient(135deg, var(--slate), var(--blue)); color: #fff;
+                       padding: 36px 24px 30px; border-bottom: 6px solid var(--tan); }
+              header .org { margin: 0; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+              header h1 { margin: 4px 0 8px; font-size: 36px; }
+              header p { margin: 0; font-size: 17px; max-width: 640px; opacity: .95; }
+              main { padding: 30px 24px 44px; }
+              .year { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; color: var(--slate); font-size: 26px; }
+              .year::after { content: ""; flex: 1; height: 2px; background: #cfd5d9; }
+              .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px;
+                      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+              .card { --c: var(--blue); display: flex; flex-direction: column; height: 100%; background: #fff;
+                      border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.08);
                       transition: box-shadow .15s, transform .15s; }
-              .card:hover, .card:focus { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
-              .season { display: block; font-size: 23px; color: var(--slate); }
-              .months { display: block; font-size: 14px; color: var(--muted); }
-              .tag { display: inline-block; margin-top: 8px; padding: 1px 8px; font-size: 12px;
-                     background: var(--cream); border: 1px solid #e6d6c2; color: var(--brown); }
-              .go { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--tan); }
-              footer { background: var(--blue); color: #fff; padding: 16px 24px; font-size: 13.5px; }
+              .card:hover { box-shadow: 0 8px 22px rgba(0,0,0,.16); transform: translateY(-3px); }
+              .card.spring { --c: var(--spring); } .card.summer { --c: var(--summer); }
+              .card.fall { --c: var(--fall); } .card.winter { --c: var(--winter); }
+              .band { background: var(--c); color: #fff; padding: 16px 20px 14px; }
+              .season { display: block; font-size: 26px; line-height: 1.2; }
+              .months { display: block; font-size: 14px; opacity: .92; }
+              .body { flex: 1; display: flex; flex-direction: column; padding: 16px 20px 20px; }
+              .body p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+              .tag { align-self: flex-start; margin: 0 0 12px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px;
+                     font-weight: 600; background: var(--cream); border: 1px solid #e6d6c2; color: var(--tan); }
+              .button { margin-top: auto; display: block; text-align: center; padding: 11px 14px; border-radius: 6px;
+                        background: var(--c); color: #fff; font-weight: 700; font-size: 15.5px; text-decoration: none; }
+              .button:hover, .button:focus { filter: brightness(1.12); text-decoration: underline; }
+              footer { background: var(--slate); color: #e9ecee; padding: 18px 24px; font-size: 13.5px; }
               footer a { color: #fff; }
             </style>
           </head>
           <body>
             <header><div class="inner">
-              <h1>Wisconsin Society for Ornithology</h1>
-              <p>Seasonal Reports</p>
+              <p class="org">Wisconsin Society for Ornithology</p>
+              <h1>Seasonal Reports</h1>
+              <p>Every species reported in Wisconsin each season, with high counts, first and last dates, maps and charts.
+                 Pick a season below to open its report.</p>
             </div></header>
             <main><div class="inner">
-              <h2>2025</h2>
+              <h2 class="year">2025</h2>
               <ul class="grid">
-                <li><a class="card" href="./2025_01_Spring/">
-                  <span class="season">Spring 2025</span><span class="months">March – May</span>
-                  <span class="go">Open report ›</span></a></li>
-                <li><a class="card" href="./2025_01_Spring_ver2/">
-                  <span class="season">Spring 2025</span><span class="months">March – May</span>
-                  <span class="tag">Version 2</span><span class="go">Open report ›</span></a></li>
-                <li><a class="card" href="./2025_02_Summer/">
-                  <span class="season">Summer 2025</span><span class="months">June – July</span>
-                  <span class="go">Open report ›</span></a></li>
-                <li><a class="card" href="./2025_03_Fall/">
-                  <span class="season">Fall 2025</span><span class="months">August – November</span>
-                  <span class="go">Open report ›</span></a></li>
-                <li><a class="card" href="./2025_04_Winter/">
-                  <span class="season">Winter 2025</span><span class="months">December 2025 – February 2026</span>
-                  <span class="go">Open report ›</span></a></li>
+                <li class="card spring">
+                  <div class="band"><span class="season">Spring 2025</span><span class="months">March – May</span></div>
+                  <div class="body"><p>Spring migration: arrivals, high counts and rarities.</p>
+                    <a class="button" href="./2025_01_Spring/">View the Spring 2025 report &rarr;</a></div></li>
+                <li class="card spring">
+                  <div class="band"><span class="season">Spring 2025</span><span class="months">March – May</span></div>
+                  <div class="body"><span class="tag">Version 2</span><p>The updated version of the Spring 2025 report.</p>
+                    <a class="button" href="./2025_01_Spring_ver2/">View Spring 2025, version 2 &rarr;</a></div></li>
+                <li class="card summer">
+                  <div class="band"><span class="season">Summer 2025</span><span class="months">June – July</span></div>
+                  <div class="body"><p>The breeding season, from June stragglers to July's first fall migrants.</p>
+                    <a class="button" href="./2025_02_Summer/">View the Summer 2025 report &rarr;</a></div></li>
+                <li class="card fall">
+                  <div class="band"><span class="season">Fall 2025</span><span class="months">August – November</span></div>
+                  <div class="body"><p>Fall migration: shorebirds, warblers, waterfowl and late departures.</p>
+                    <a class="button" href="./2025_03_Fall/">View the Fall 2025 report &rarr;</a></div></li>
+                <li class="card winter">
+                  <div class="band"><span class="season">Winter 2025</span><span class="months">December 2025 – February 2026</span></div>
+                  <div class="body"><p>Winter birds, irruptions and lingering migrants.</p>
+                    <a class="button" href="./2025_04_Winter/">View the Winter 2025 report &rarr;</a></div></li>
               </ul>
             </div></main>
             <footer><div class="inner">
-              Made from eBird data with the WSO Seasonal Report tool · <a href="https://wsobirds.org">wsobirds.org</a>
+              Made from eBird data with the WSO Seasonal Report tool &middot; <a href="https://wsobirds.org">wsobirds.org</a>
             </div></footer>
           </body>
           </html>
